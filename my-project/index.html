@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Project</title>
+<link rel="stylesheet" href="dark-mode.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; }
+
+  nav {
+    background-color: #333;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav .brand {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 15px 20px 15px 0;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+  }
+
+  nav ul li a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 20px;
+  }
+
+  nav ul li a:hover {
+    background-color: #555;
+  }
+
+  nav .search {
+    margin-left: auto;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font: inherit;
+  }
+
+  .bookmarks {
+    list-style: none;
+    margin-top: 20px;
+  }
+
+  .bookmarks li {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  main {
+    padding: 40px 20px;
+  }
+
+  section {
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+  }
+
+  h1 {
+    margin-bottom: 15px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: #fff;
+  }
+
+  footer a {
+    color: #fff;
+    text-decoration: underline;
+    margin-left: 8px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+  }
+
+  label {
+    font-weight: bold;
+  }
+
+  input, textarea {
+    padding: 8px;
+    font: inherit;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .char-count {
+    font-size: 0.85rem;
+    color: #666;
+    text-align: right;
+  }
+
+  button {
+    align-self: flex-start;
+    padding: 10px 20px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #555;
+  }
+
+  .error {
+    color: #c0392b;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">My Project</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <input type="text" id="bookmarkSearch" class="search" placeholder="Search bookmarks...">
+</nav>
+
+<main>
+  <section id="home">
+    <h1>Home</h1>
+    <p>Welcome to my project's home page.</p>
+
+    <ul class="bookmarks" id="bookmarkList">
+      <li>Google</li>
+      <li>GitHub</li>
+      <li>Stack Overflow</li>
+      <li>MDN Web Docs</li>
+      <li>Wikipedia</li>
+      <li>Reddit</li>
+    </ul>
+
+    <script>
+      document.getElementById('bookmarkSearch').addEventListener('input', function (event) {
+        var filter = event.target.value.trim().toLowerCase();
+        var items = document.getElementById('bookmarkList').getElementsByTagName('li');
+
+        for (var i = 0; i < items.length; i++) {
+          var matches = items[i].textContent.toLowerCase().indexOf(filter) !== -1;
+          items[i].style.display = matches ? '' : 'none';
+        }
+      });
+    </script>
+  </section>
+
+  <section id="about">
+    <h1>About</h1>
+    <p>This section contains information about the project.</p>
+  </section>
+
+  <section id="contact">
+    <h1>Contact</h1>
+    <form id="contactForm" novalidate>
+      <div>
+        <label for="name">Name</label><br>
+        <input type="text" id="name" name="name">
+        <div class="error" id="nameError"></div>
+      </div>
+      <div>
+        <label for="email">Email</label><br>
+        <input type="email" id="email" name="email">
+        <div class="error" id="emailError"></div>
+      </div>
+      <div>
+        <label for="message">Message</label><br>
+        <textarea id="message" name="message" rows="4" maxlength="160" oninput="document.getElementById('charCount').textContent = 160 - this.value.length"></textarea>
+        <div class="char-count"><span id="charCount">160</span> characters left</div>
+      </div>
+      <button type="submit">Send</button>
+    </form>
+
+    <script>
+      document.getElementById('contactForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var name = document.getElementById('name');
+        var email = document.getElementById('email');
+        var nameError = document.getElementById('nameError');
+        var emailError = document.getElementById('emailError');
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var isValid = true;
+
+        if (name.value.trim() === '') {
+          nameError.textContent = 'Name is required.';
+          isValid = false;
+        } else {
+          nameError.textContent = '';
+        }
+
+        if (!emailPattern.test(email.value.trim())) {
+          emailError.textContent = 'Please enter a valid email address.';
+          isValid = false;
+        } else {
+          emailError.textContent = '';
+        }
+
+        if (isValid) {
+          event.target.submit();
+        }
+      });
+    </script>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; since 2024</span>
+  <a href="https://github.com/Eladpo" target="_blank" rel="noopener noreferrer">GitHub</a>
+</footer>
+
+</body>
+</html>
